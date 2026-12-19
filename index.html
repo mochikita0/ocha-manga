@@ -298,10 +298,10 @@ function cardHTML(w){
     + '<p class="catch">'+esc(w.catch)+'</p>'
     + '<p class="desc">'+esc(w.desc)+'</p>'
     + '<ul class="tags">'+tags+'</ul>'
+    + relatedHTML(w)
     + '<div class="links">'
     + '<a class="btn-note" href="'+w.note+'" target="_blank" rel="noopener">noteで紹介記事を読む →</a>'
     + '</div>'
-    + relatedHTML(w)
     + '</div></article>';
 }
 
