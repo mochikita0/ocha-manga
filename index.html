@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>おちゃのおすすめ漫画一覧</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,16 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme: light;
   --bg:#f4efe4; --paper:#fffdf7; --ink:#2c2418; --sub:#6f6250;
   --tea:#3f6b4f; --tea-deep:#2c4f39; --brown:#8a6a45; --accent:#b4552d;
   --line:#e2d7c2; --chip:#efe6d2; --shadow:0 10px 28px rgba(84,62,30,.14);
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#171410; --paper:#221d16; --ink:#f0e7d6; --sub:#b3a58d;
-    --tea:#7fb894; --tea-deep:#a8d3b8; --brown:#c9a877; --accent:#e08a5f;
-    --line:#3a3226; --chip:#2c261c; --shadow:0 10px 28px rgba(0,0,0,.45); }
-}
 *{box-sizing:border-box}
+html{background:#f4efe4;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.7;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
@@ -36,7 +33,6 @@ a{color:inherit}
 .hero p.lead{color:var(--sub);margin:0 auto;max-width:560px;font-size:16px}
 .hero .count{display:inline-block;margin-top:20px;background:var(--tea-deep);color:#fff8ec;
   font-weight:900;border-radius:999px;padding:7px 22px;font-size:15px}
-@media (prefers-color-scheme: dark){ .hero .count{color:#14241a} }
 .rule{border:none;border-top:2px solid var(--line);margin:34px auto 0;max-width:220px;position:relative}
 .rule::after{content:"🍵";position:absolute;top:-15px;left:50%;transform:translateX(-50%);
   background:var(--bg);padding:0 10px;font-size:18px}
@@ -48,7 +44,6 @@ a{color:inherit}
 .chip{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
   border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
 .chip[aria-pressed="true"]{background:var(--tea);border-color:var(--tea);color:#fff8ec}
-@media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#14241a} }
 .sortrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
 .showing{color:var(--sub);font-size:14px;margin:0}
 .sortbtn{appearance:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);
@@ -93,7 +88,6 @@ a{color:inherit}
 .card .links{display:flex;flex-direction:column;gap:8px}
 .btn-note{display:block;text-align:center;background:var(--tea);color:#fff8ec;text-decoration:none;
   font-weight:900;border-radius:12px;padding:11px 16px;font-size:15px}
-@media (prefers-color-scheme: dark){ .btn-note{color:#14241a} }
 .buy{display:flex;gap:8px}
 .buy a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:13.5px;
   border:1.5px solid var(--line);border-radius:12px;padding:9px 6px;background:var(--paper)}
