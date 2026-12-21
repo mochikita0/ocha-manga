@@ -57,7 +57,7 @@ function filtered(){ let list=WORKS.filter(w=>(state.mood==='all'||w.moods.inclu
   list.sort((a,b)=>state.sort==='new'?b.no-a.no:a.no-b.no); return list; }
 function cardHTML(w){ const s=shelf(); const rel=(RELATED[w.no]||[]).map(r=>byNo(r.no)).filter(Boolean);
   const buyItems=[['kindle','Amazon Kindleで読む'],['paper','Amazonで紙の本を見る'],['rakutenBooks','楽天ブックスで見る'],['rakutenKobo','楽天Koboで読む']].filter(([k])=>w.links?.[k]?.url&&w.links[k].verified).map(([k,l])=>`<a class="btn sub buy-link" href="${w.links[k].url}" target="_blank" rel="noopener sponsored" data-track="affiliate_click" data-service="${k}">${l}</a>`).join('');
-  const buy=buyItems?`<details class="buy"><summary>購入先を見る ▼【広告・PR】</summary><p class="ad-note">広告・PR ※Amazonアソシエイト・楽天アフィリエイトのリンクを含みます。Amazonのアソシエイトとして、おちゃの本棚は適格販売により収入を得ています。</p>${buyItems}</details>`:'';
+  const buy=buyItems?`<div class="buy"><p class="buy-head">購入先【広告・PR】</p><p class="ad-note">広告・PR ※Amazonアソシエイト・楽天アフィリエイトのリンクを含みます。Amazonのアソシエイトとして、おちゃの本棚は適格販売により収入を得ています。</p>${buyItems}</div>`:'';
   const trial=w.links?.trial?.url?`<a class="btn sub" style="width:100%;margin-top:6px" href="${w.links.trial.url}" target="_blank" rel="noopener" data-track="trial_click">${w.links.trial.isTrial?'公式サイトで試し読み':'公式作品ページを見る'}</a>`:'';
   return `<article class="card" id="${w.id}">
    <a class="thumb" href="${w.note}" target="_blank" rel="noopener" data-track="work_click"><img src="${w.image}" alt="${esc(w.title)} 紹介サムネイル" loading="lazy"></a>

@@ -79,6 +79,6 @@ footer .links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 @media(min-width:768px){.weekly{display:grid;grid-template-columns:55% 1fr;column-gap:32px;align-items:center;padding:22px}.weekly .top{display:contents}.weekly img{width:100%;max-width:none;grid-column:1;grid-row:1/4}.weekly .top>div{grid-column:2}.weekly .catch{grid-column:2;font-size:19px}.weekly .btn{grid-column:2;justify-self:start}}
 
 .ad-top{font-size:12px;color:#6b6257;text-align:center;margin:8px 0 0}
-.buy{margin-top:6px}.buy summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #cbbfa8;border-radius:10px;background:#fffdf7;font-weight:700}
+.buy{margin-top:6px}.buy-head{margin:8px 0 0;text-align:center;font-weight:700;font-size:.9em;color:#6b5d45}
 .buy .buy-link{display:flex;width:100%;margin-top:6px;box-sizing:border-box}
 .ad-note{font-size:11px;color:#6b6257;line-height:1.5}
