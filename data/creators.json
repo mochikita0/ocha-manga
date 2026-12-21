@@ -1,0 +1,122 @@
+{
+ "creators": [
+  {
+   "id": "creator-001",
+   "name": "石塚真一",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-001"
+   ]
+  },
+  {
+   "id": "creator-002",
+   "name": "きらたかし",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-002"
+   ]
+  },
+  {
+   "id": "creator-003",
+   "name": "松本次郎",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-003"
+   ]
+  },
+  {
+   "id": "creator-004",
+   "name": "新井すみこ",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-004"
+   ]
+  },
+  {
+   "id": "creator-005",
+   "name": "泥ノ田犬彦",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-005"
+   ]
+  },
+  {
+   "id": "creator-006",
+   "name": "河尻みつる",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-006"
+   ]
+  },
+  {
+   "id": "creator-007",
+   "name": "たかたけし",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-007"
+   ]
+  },
+  {
+   "id": "creator-008",
+   "name": "和山やま",
+   "role": "漫画",
+   "slug": "wayama-yama",
+   "workIds": [
+    "work-008"
+   ]
+  },
+  {
+   "id": "creator-009",
+   "name": "マキヒロチ",
+   "role": "漫画",
+   "slug": "makihirochi",
+   "workIds": [
+    "work-009",
+    "work-012"
+   ]
+  },
+  {
+   "id": "creator-010",
+   "name": "青野春秋",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-010"
+   ]
+  },
+  {
+   "id": "creator-011",
+   "name": "濱田轟天",
+   "role": "原作",
+   "slug": null,
+   "workIds": [
+    "work-011"
+   ]
+  },
+  {
+   "id": "creator-012",
+   "name": "瀬下猛",
+   "role": "作画",
+   "slug": null,
+   "workIds": [
+    "work-011"
+   ]
+  },
+  {
+   "id": "creator-013",
+   "name": "まろ",
+   "role": "原案",
+   "slug": null,
+   "workIds": [
+    "work-012"
+   ]
+  }
+ ]
+}
