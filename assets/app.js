@@ -17,6 +17,8 @@ async function load(){
   WORKS=w.works.filter(x=>x.status==='published'); SUMMARIES=w.summaries||[]; RELATED=w.related||{}; MOODS=w.moods||[]; WEEKLY=w.weekly||{};
   ARTICLES=(a.articles||[]).filter(x=>x.published===true); CREATORS=c.creators||[];
   renderAll(); updateShelfBadge();
+  window.__ochaWorksReady=true;
+  window.dispatchEvent(new Event('ocha:works-ready'));
   const h=location.hash.replace('#',''); if(h) highlight(h);
 }
 function weeklyWork(){ const q=new URLSearchParams(location.search).get('weekly'); if(q) return byNo(+q); if(WEEKLY.manualNo) return byNo(WEEKLY.manualNo);
@@ -105,14 +107,13 @@ function renderShelf(){ const s=shelf(); const ids=[...new Set([...s.want,...s.r
    :'<p class="empty">まだ保存した漫画はありません。気になる作品の「読みたい」を押すと、ここに集まります。</p>';
   $('#shelfCount').textContent=ids.length?`保存中 ${ids.length}作品（読みたい ${s.want.length}／読んだ ${s.read.length}）`:'';
   bindCards(); }
-function omikuji(){ const w=WORKS[Math.floor(Math.random()*WORKS.length)]; track('omikuji');
-  $('#pick').innerHTML=`<div class="feat" style="margin:10px 0"><img src="${w.image}" alt="${esc(w.title)} サムネイル"><div><h3>${esc(w.title)}</h3><p class="author">${esc(w.author)}</p><p class="catch">${esc(w.catch)}</p><a class="btn" href="${w.note}" target="_blank" rel="noopener">紹介記事を読む →</a></div></div>`; }
 function renderAll(){ renderWeekly(); renderNews(); renderChips(); renderGrid(); renderFeatures(); renderSummaries(); renderShelf();
   $('#search').oninput=e=>{state.q=e.target.value.trim();state.shown=12;renderGrid();};
   $('#sortBtn').onclick=()=>{state.sort=state.sort==='new'?'old':'new';$('#sortBtn').textContent='並び順：'+(state.sort==='new'?'新しい順':'古い順');renderGrid();};
   $('#viewBtn').onclick=()=>{state.view=state.view==='card'?'list':'card';$('#viewBtn').textContent=state.view==='card'?'リスト表示':'カード表示';renderGrid();};
   $('#moreWorks').onclick=()=>{state.shown+=12;renderGrid();};
   const mf=$('#moreFeats'); if(mf) mf.onclick=()=>{state.featShown+=6;renderFeatures();};
-  $('#pickBtn').onclick=omikuji;
   const sb=$('#shelfBtn'); if(sb)sb.onclick=()=>$('#shelfSec').scrollIntoView({behavior:'smooth'}); }
+/* チンチロ（assets/chinchiro.js）連携用 */
+window.OchaShelf={works:()=>WORKS,shelf,saveShelf,renderShelf,renderGrid,track};
 document.addEventListener('DOMContentLoaded',load);

@@ -25,11 +25,31 @@
 <button class="nbtn next" id="newsNext" aria-label="次の新着記事">›</button></div>
 <div class="dots" id="newsDots"></div>
 </section>
-<section class="panel"><h2>気分から探す・検索・おみくじ</h2>
+<section class="panel"><h2>気分から探す・検索</h2>
 <div class="chips" id="chips"></div>
 <div class="searchrow"><input id="search" type="search" placeholder="作品名・作者・タグで検索" aria-label="作品名・作者・タグで検索">
 <button class="btn sub" id="sortBtn">並び順：新しい順</button><button class="btn sub" id="viewBtn">リスト表示</button></div>
-<div id="pick"></div><p><button class="btn" id="pickBtn">おちゃに一冊選んでもらう</button></p></section>
+</section>
+<section class="chinchiro" id="chinchiro" aria-labelledby="chinchiroH">
+<h2 id="chinchiroH">おちゃの漫画チンチロ</h2>
+<p class="catch">今日の一冊、運にまかせてみませんか？</p>
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="抹茶碗。タップまたはEnterキーでチンチロを振る">
+<div class="scene" id="scene">
+<img class="bg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="天然木のテーブルに置かれた深緑の織部焼風の抹茶碗。左上に開いた漫画、右上に茶葉、木漏れ日が差している" loading="lazy" decoding="async">
+</div>
+<div class="glow" id="glow"></div>
+<canvas class="leaves" id="leaves"></canvas>
+<div class="cho-daikichi" id="choDaikichi" aria-hidden="true">超大吉</div>
+</div>
+<p class="status" id="status" aria-live="polite">抹茶碗の中で、サイコロを転がします</p>
+<div class="controls">
+<button class="roll-btn" id="rollBtn" type="button">チンチロを振る</button>
+<button class="sub-btn skip-btn" id="skipBtn" type="button">演出をスキップ</button>
+<button class="sub-btn" id="soundBtn" type="button" aria-pressed="false">効果音：OFF</button>
+</div>
+<p class="hint">抹茶碗をタップしても振れます。出た役と運勢に合わせて、紹介済みの漫画から今日の一冊をおすすめします。</p>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
 <main><section id="worksSec"><h2 id="worksTitle">すべての漫画</h2><div class="grid" id="grid"></div>
 <p class="more-row"><button class="btn sub" id="moreWorks">もっと見る</button></p></section>
 <section><h2>まとめ記事</h2><div class="grid" id="summaries"></div></section></main>
@@ -43,4 +63,32 @@
 <a class="btn sub" href="creators.html">漫画家から探す</a></div>
 <p><a href="privacy.html">プライバシーポリシー</a>／
 <small>広告・PR ※Amazonアソシエイト・楽天アフィリエイトのリンクを含みます。Amazonのアソシエイトとして、おちゃの本棚は適格販売により収入を得ています。アクセス解析等のためにGoogle Analytics・Cloudflare Web Analyticsを利用します。詳細はプライバシーポリシーをご覧ください。</small></p></footer>
-</div><script src="assets/app.js"></script></body></html>
+</div><script src="assets/app.js"></script>
+<script>
+/* チンチロ本体は画面に近づいてから読み込む（初期表示を重くしない） */
+(function(){
+ var loaded=false,loading=false,queued=false;
+ function load(auto){
+  if(auto)queued=true;
+  if(loaded){if(queued&&window.OchaChinchiro){queued=false;window.OchaChinchiro.start()}return}
+  if(loading)return;loading=true;
+  var sc=document.createElement("script");sc.src="assets/chinchiro.js";sc.async=true;
+  sc.onload=function(){loaded=true;loading=false;
+   if(queued&&window.OchaChinchiro){queued=false;window.OchaChinchiro.start()}};
+  sc.onerror=function(){loading=false;queued=false;
+   var st=document.getElementById("status");
+   if(st)st.textContent="チンチロを読み込めませんでした。再読み込みしてください"};
+  document.head.appendChild(sc)}
+ var sec=document.getElementById("chinchiro");
+ if(sec&&"IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+   if(es.some(function(e){return e.isIntersecting})){io.disconnect();load(false)}},
+   {rootMargin:"400px"});
+  io.observe(sec)}else{load(false)}
+ var rb=document.getElementById("rollBtn"),stg=document.getElementById("stage");
+ if(rb)rb.addEventListener("click",function(){if(!loaded)load(true)});
+ if(stg){stg.addEventListener("click",function(){if(!loaded)load(true)});
+  stg.addEventListener("keydown",function(e){
+   if((e.key==="Enter"||e.key===" ")&&!loaded){e.preventDefault();load(true)}})}
+})();
+</script></body></html>
