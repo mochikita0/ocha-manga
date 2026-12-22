@@ -1,5 +1,11 @@
 
-function track(name, params={}){ if(window.__STAGING__) return; window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:name,...params}); }
+/* GA4キーイベント（分かりやすい名前で統一）:
+   note_article_click=note記事クリック / purchase_link_click=購入リンククリック /
+   want_to_read_add=読みたい登録 / manga_chinchiro_complete=チンチロ完走 */
+const KEY_EVENT_MAP={work_note:'note_article_click',work_click:'note_article_click',weekly_note:'note_article_click',summary_note:'note_article_click',news_click:'note_article_click',feature_click:'note_article_click',affiliate_click:'purchase_link_click',chinchiro_note_click:'note_article_click',chinchiro_purchase_click:'purchase_link_click',chinchiro_complete:'manga_chinchiro_complete'};
+function track(name, params={}){ if(window.__STAGING__) return; window.dataLayer=window.dataLayer||[];
+  window.dataLayer.push({event:name,...params});
+  const key=KEY_EVENT_MAP[name]; if(key) window.dataLayer.push({event:key,source_event:name,...params}); }
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SHELF_KEY='ocha-bookshelf-v1';
@@ -28,7 +34,7 @@ function renderWeekly(){ const w=weeklyWork(); if(!w)return;
   $('#weekly').innerHTML=`<div class="top"><img src="${w.image}" alt="${esc(w.title)} 紹介サムネイル">
    <div><span class="cat">今週の一冊</span><h3>${esc(w.title)}</h3><p class="author">${esc(w.author)}</p></div></div>
    <p class="catch">${esc(w.catch)}${/[。！？]$/.test(w.catch)?'':'。'}</p>
-   <a class="btn" href="${w.note}" target="_blank" rel="noopener" data-track="weekly_note">紹介記事を読む →</a>`; }
+   <a class="btn" href="${w.note}" target="_blank" rel="noopener" data-track="weekly_note" data-work-id="${w.id}" data-work-no="${w.no}" data-link-location="weekly">紹介記事を読む →</a>`; }
 function newsItems(){ const items=[];
   ARTICLES.forEach(a=>items.push({date:a.publishedAt,cat:a.categoryLabel,title:a.title,image:a.image,url:a.noteUrl,disabled:!a.noteUrl}));
   SUMMARIES.forEach(s=>items.push({date:s.publishedAt||'',cat:'まとめ記事',title:s.title,image:s.image,url:s.note,sort:s.no||0}));
@@ -58,13 +64,13 @@ function filtered(){ let list=WORKS.filter(w=>(state.mood==='all'||w.moods.inclu
    (!state.q || (w.title+w.author+w.tags.join(' ')+w.catch).toLowerCase().includes(state.q.toLowerCase())));
   list.sort((a,b)=>state.sort==='new'?b.no-a.no:a.no-b.no); return list; }
 function cardHTML(w){ const s=shelf(); const rel=(RELATED[w.no]||[]).map(r=>byNo(r.no)).filter(Boolean);
-  const buyItems=[['kindle','Amazon Kindleで読む'],['paper','Amazonで紙の本を見る'],['rakutenBooks','楽天ブックスで見る'],['rakutenKobo','楽天Koboで読む']].filter(([k])=>w.links?.[k]?.url&&w.links[k].verified).map(([k,l])=>`<a class="btn sub buy-link" href="${w.links[k].url}" target="_blank" rel="noopener sponsored" data-track="affiliate_click" data-service="${k}">${l}</a>`).join('');
+  const buyItems=[['kindle','Amazon Kindleで読む'],['paper','Amazonで紙の本を見る'],['rakutenBooks','楽天ブックスで見る'],['rakutenKobo','楽天Koboで読む']].filter(([k])=>w.links?.[k]?.url&&w.links[k].verified).map(([k,l])=>`<a class="btn sub buy-link" href="${w.links[k].url}" target="_blank" rel="noopener sponsored" data-track="affiliate_click" data-service="${k}" data-work-id="${w.id}" data-work-no="${w.no}" data-link-location="card">${l}</a>`).join('');
   const buy=buyItems?`<div class="buy"><p class="buy-head">購入先【広告・PR】</p>${buyItems}</div>`:'';
   return `<article class="card" id="${w.id}">
-   <a class="thumb" href="${w.note}" target="_blank" rel="noopener" data-track="work_click"><img src="${w.image}" alt="${esc(w.title)} 紹介サムネイル" loading="lazy"></a>
+   <a class="thumb" href="${w.note}" target="_blank" rel="noopener" data-track="work_click" data-work-id="${w.id}" data-work-no="${w.no}" data-link-location="card_thumb"><img src="${w.image}" alt="${esc(w.title)} 紹介サムネイル" loading="lazy"></a>
    <div class="body"><h3>${esc(w.title)}</h3><p class="author">${esc(w.author)}</p><p class="catch">${esc(w.catch)}</p>
    <div class="tags">${w.moods.slice(0,3).map(m=>`<span>${esc(moodLabel(m))}</span>`).join('')}</div><div class="spacer"></div>
-   <a class="btn main-btn" href="${w.note}" target="_blank" rel="noopener" data-track="work_note">noteで読む</a>${buy}
+   <a class="btn main-btn" href="${w.note}" target="_blank" rel="noopener" data-track="work_note" data-work-id="${w.id}" data-work-no="${w.no}" data-link-location="card">noteで読む</a>${buy}
    <div class="shelf-btns"><button data-shelf="want" data-id="${w.id}" class="${s.want.includes(w.id)?'on':''}">♡ 読みたい</button>
    <button data-shelf="read" data-id="${w.id}" class="${s.read.includes(w.id)?'on':''}">✓ 読んだ</button></div>
    ${rel.length?`<div class="rel"><button data-rel="${w.id}" aria-expanded="false">関連作品を見る ▼</button>
@@ -77,12 +83,15 @@ function renderGrid(){ const list=filtered(); const show=list.slice(0,state.show
   $('#moreWorks').style.display=list.length>state.shown?'inline-flex':'none';
   bindCards(); }
 function bindCards(){ $$('[data-shelf]').forEach(b=>b.onclick=()=>{const s=shelf();const k=b.dataset.shelf,id=b.dataset.id;
-    s[k]=s[k].includes(id)?s[k].filter(x=>x!==id):[...s[k],id]; saveShelf(s); track(k==='want'?'want_add':'read_add',{id}); renderGrid(); renderShelf();});
+    const adding=!s[k].includes(id);
+    s[k]=adding?[...s[k],id]:s[k].filter(x=>x!==id); saveShelf(s);
+    const w=byId(id); track(k==='want'?(adding?'want_to_read_add':'want_to_read_remove'):(adding?'read_add':'read_remove'),{work_id:id,work_no:w?w.no:'',link_location:'card'}); renderGrid(); renderShelf();});
   $$('[data-rel]').forEach(b=>b.onclick=()=>{const p=b.parentElement;p.classList.toggle('open');
     b.setAttribute('aria-expanded',p.classList.contains('open')); b.textContent=p.classList.contains('open')?'関連作品を閉じる ▲':'関連作品を見る ▼';});
   $$('[data-reljump]').forEach(a=>a.onclick=e=>{e.preventDefault();state.mood='all';state.q='';state.shown=Math.max(state.shown,12);
-    const inp=$('#search'); if(inp)inp.value=''; renderChips(); renderGrid(); highlight(a.dataset.reljump); track('related_click');});
-  $$('[data-track]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.track))); }
+    const inp=$('#search'); if(inp)inp.value=''; renderChips(); renderGrid(); highlight(a.dataset.reljump); track('related_click',{work_id:a.dataset.reljump,link_location:'card'});});
+  $$('[data-track]').forEach(a=>{ if(a.dataset.bound) return; a.dataset.bound='1';
+    a.addEventListener('click',()=>track(a.dataset.track,{work_id:a.dataset.workId||'',work_no:a.dataset.workNo||'',service:a.dataset.service||'',summary_no:a.dataset.summaryNo||'',link_location:a.dataset.linkLocation||''})); }); }
 function highlight(id){ const el=document.getElementById(id); if(!el){ // 表示外なら全件表示して再試行
     if(state.shown<WORKS.length){state.shown=WORKS.length;renderGrid();return highlight(id);} return; }
   el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('hl'); setTimeout(()=>el.classList.remove('hl'),2400); }
@@ -100,14 +109,16 @@ function renderFeatures(){ const sec=$('#featuresSec'); if(!sec||!ARTICLES.lengt
 function renderSummaries(){ $('#summaries').innerHTML=SUMMARIES.map(s=>`<article class="card">
   <a class="thumb" href="${s.note}" target="_blank" rel="noopener"><img src="${s.image}" alt="${esc(s.title)} サムネイル" loading="lazy"></a>
   <div class="body"><h3>${esc(s.title)}</h3><p class="catch">${esc(s.desc)}</p><div class="spacer"></div>
-  <a class="btn main-btn" href="${s.note}" target="_blank" rel="noopener" data-track="summary_note">noteで読む</a></div></article>`).join(''); }
+  <a class="btn main-btn" href="${s.note}" target="_blank" rel="noopener" data-track="summary_note" data-summary-no="${s.no||''}" data-link-location="summary">noteで読む</a></div></article>`).join(''); }
 function renderShelf(){ const s=shelf(); const ids=[...new Set([...s.want,...s.read])];
   $('#shelfList').innerHTML=ids.length?ids.map(id=>{const w=byId(id);return w?`<p><a href="#${w.id}" data-reljump="${w.id}">${esc(w.title)}</a>（${s.read.includes(id)?'読んだ':'読みたい'}）</p>`:''}).join('')
    :'<p class="empty">まだ保存した漫画はありません。気になる作品の「読みたい」を押すと、ここに集まります。</p>';
   $('#shelfCount').textContent=ids.length?`保存中 ${ids.length}作品（読みたい ${s.want.length}／読んだ ${s.read.length}）`:'';
   bindCards(); }
 function renderAll(){ renderWeekly(); renderNews(); renderChips(); renderGrid(); renderFeatures(); renderSummaries(); renderShelf();
-  $('#search').oninput=e=>{state.q=e.target.value.trim();state.shown=12;renderGrid();};
+  let searchTimer=null;
+  $('#search').oninput=e=>{state.q=e.target.value.trim();state.shown=12;renderGrid();
+    clearTimeout(searchTimer); if(state.q) searchTimer=setTimeout(()=>track('search',{search_term:state.q,result_count:filtered().length}),800);};
   $('#sortBtn').onclick=()=>{state.sort=state.sort==='new'?'old':'new';$('#sortBtn').textContent='並び順：'+(state.sort==='new'?'新しい順':'古い順');renderGrid();};
   $('#viewBtn').onclick=()=>{state.view=state.view==='card'?'list':'card';$('#viewBtn').textContent=state.view==='card'?'リスト表示':'カード表示';renderGrid();};
   $('#moreWorks').onclick=()=>{state.shown+=12;renderGrid();};

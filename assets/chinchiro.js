@@ -661,14 +661,14 @@ function showResult(){var r=ROLES[current.roleKey],w=current.work;
   +buyHTML+"</div>";
  resultEl.className="result show";
  trackC("chinchiro_complete",{role:current.roleKey,fortune:r.fortune,
-  dice:current.values.join("-"),work_id:w.id,work_title:w.title});
+  dice:current.values.join("-"),work_id:w.id,work_no:w.no,work_title:w.title});
  trackC("chinchiro_role",{role:current.roleKey,fortune:r.fortune});
  trackC("chinchiro_work",{work_id:w.id,work_no:w.no,work_title:w.title});
  var noteBtn=document.getElementById("ccNote");
- if(noteBtn)noteBtn.addEventListener("click",function(){trackC("chinchiro_note_click",{work_id:w.id})});
+ if(noteBtn)noteBtn.addEventListener("click",function(){trackC("chinchiro_note_click",{work_id:w.id,work_no:w.no,link_location:"chinchiro"})});
  Array.prototype.forEach.call(resultEl.querySelectorAll(".cc-buy"),function(a){
   a.addEventListener("click",function(){
-   trackC("chinchiro_purchase_click",{work_id:w.id,service:a.getAttribute("data-service")})})});
+   trackC("chinchiro_purchase_click",{work_id:w.id,work_no:w.no,service:a.getAttribute("data-service"),link_location:"chinchiro"})})});
  var want=document.getElementById("ccWant");
  function syncWant(){var s=shelfGet();var on=(s.want||[]).indexOf(w.id)>=0;
   want.setAttribute("aria-pressed",String(on));
@@ -679,7 +679,7 @@ function showResult(){var r=ROLES[current.roleKey],w=current.work;
    var on=s.want.indexOf(w.id)>=0;
    s.want=on?s.want.filter(function(x){return x!==w.id}):s.want.concat([w.id]);
    shelfSave(s);
-   trackC("chinchiro_want_read",{work_id:w.id,action:on?"remove":"add"});
+   trackC("chinchiro_want_read",{work_id:w.id,work_no:w.no,action:on?"remove":"add",link_location:"chinchiro"});trackC(on?"want_to_read_remove":"want_to_read_add",{work_id:w.id,work_no:w.no,source_event:"chinchiro_want_read",link_location:"chinchiro"});
    syncWant();
    try{if(window.OchaShelf&&window.OchaShelf.renderShelf)window.OchaShelf.renderShelf()}catch(e){}
    try{if(window.OchaShelf&&window.OchaShelf.renderGrid)window.OchaShelf.renderGrid()}catch(e){}
