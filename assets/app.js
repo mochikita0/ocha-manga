@@ -60,12 +60,11 @@ function filtered(){ let list=WORKS.filter(w=>(state.mood==='all'||w.moods.inclu
 function cardHTML(w){ const s=shelf(); const rel=(RELATED[w.no]||[]).map(r=>byNo(r.no)).filter(Boolean);
   const buyItems=[['kindle','Amazon Kindleで読む'],['paper','Amazonで紙の本を見る'],['rakutenBooks','楽天ブックスで見る'],['rakutenKobo','楽天Koboで読む']].filter(([k])=>w.links?.[k]?.url&&w.links[k].verified).map(([k,l])=>`<a class="btn sub buy-link" href="${w.links[k].url}" target="_blank" rel="noopener sponsored" data-track="affiliate_click" data-service="${k}">${l}</a>`).join('');
   const buy=buyItems?`<div class="buy"><p class="buy-head">購入先【広告・PR】</p>${buyItems}</div>`:'';
-  const trial=w.links?.trial?.url?`<a class="btn sub" style="width:100%;margin-top:6px" href="${w.links.trial.url}" target="_blank" rel="noopener" data-track="trial_click">${w.links.trial.isTrial?'公式サイトで試し読み':'公式作品ページを見る'}</a>`:'';
   return `<article class="card" id="${w.id}">
    <a class="thumb" href="${w.note}" target="_blank" rel="noopener" data-track="work_click"><img src="${w.image}" alt="${esc(w.title)} 紹介サムネイル" loading="lazy"></a>
    <div class="body"><h3>${esc(w.title)}</h3><p class="author">${esc(w.author)}</p><p class="catch">${esc(w.catch)}</p>
    <div class="tags">${w.moods.slice(0,3).map(m=>`<span>${esc(moodLabel(m))}</span>`).join('')}</div><div class="spacer"></div>
-   <a class="btn main-btn" href="${w.note}" target="_blank" rel="noopener" data-track="work_note">noteで読む</a>${trial}${buy}
+   <a class="btn main-btn" href="${w.note}" target="_blank" rel="noopener" data-track="work_note">noteで読む</a>${buy}
    <div class="shelf-btns"><button data-shelf="want" data-id="${w.id}" class="${s.want.includes(w.id)?'on':''}">♡ 読みたい</button>
    <button data-shelf="read" data-id="${w.id}" class="${s.read.includes(w.id)?'on':''}">✓ 読んだ</button></div>
    ${rel.length?`<div class="rel"><button data-rel="${w.id}" aria-expanded="false">関連作品を見る ▼</button>

@@ -632,9 +632,6 @@ function shelfSave(s){
 function showResult(){var r=ROLES[current.roleKey],w=current.work;
  var msg=r.msgs[Math.floor(Math.random()*r.msgs.length)];
  var tags=(w.tags||[]).map(function(t){return'<span class="tag">'+escC(t)+"</span>"}).join("");
- var trial=(w.links&&w.links.trial&&w.links.trial.verified&&w.links.trial.url)
-  ?'<a class="ghost-btn" id="ccTrial" href="'+escC(w.links.trial.url)+'" target="_blank" rel="noopener">'
-   +(w.links.trial.isTrial?"公式試し読み":"公式作品ページを見る")+"</a>":"";
  var buyDefs=[["kindle","Amazon Kindleで読む"],["paper","Amazonで紙の本を見る"],
   ["rakutenBooks","楽天ブックスで見る"],["rakutenKobo","楽天Koboで読む"]];
  var buys=buyDefs.filter(function(d){var l=w.links&&w.links[d[0]];
@@ -659,7 +656,6 @@ function showResult(){var r=ROLES[current.roleKey],w=current.work;
   '<p class="desc">'+escC(w.desc)+"</p>"+
   '<div class="tags">'+tags+"</div></div></div>"+
   '<div class="work-btns"><a class="note-btn" id="ccNote" href="'+escC(w.note)+'" target="_blank" rel="noopener">noteの紹介記事を読む</a>'
-  +trial+
   '<button class="ghost-btn" type="button" id="ccWant" aria-pressed="false">読みたいリストに追加</button>'+
   '<button class="again-btn" type="button" id="againBtn">もう一度振る</button></div>'
   +buyHTML+"</div>";
@@ -670,8 +666,6 @@ function showResult(){var r=ROLES[current.roleKey],w=current.work;
  trackC("chinchiro_work",{work_id:w.id,work_no:w.no,work_title:w.title});
  var noteBtn=document.getElementById("ccNote");
  if(noteBtn)noteBtn.addEventListener("click",function(){trackC("chinchiro_note_click",{work_id:w.id})});
- var trialBtn=document.getElementById("ccTrial");
- if(trialBtn)trialBtn.addEventListener("click",function(){trackC("chinchiro_trial_click",{work_id:w.id})});
  Array.prototype.forEach.call(resultEl.querySelectorAll(".cc-buy"),function(a){
   a.addEventListener("click",function(){
    trackC("chinchiro_purchase_click",{work_id:w.id,service:a.getAttribute("data-service")})})});
